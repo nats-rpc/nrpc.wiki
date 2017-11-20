@@ -3,7 +3,7 @@ NRPC translates
 into [NATS](https://nats.io) patterns.
 
 This page describes the rules that applies, and is meant to be a reference for
-other languages ports.
+other languages ports (current status is draft).
 
 Most of the time, a rpc call over nats corresponds to a REQ/REP pattern
 on a specific subject. See also 'Special request/replies' below.
