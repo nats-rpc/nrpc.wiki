@@ -16,7 +16,7 @@ being called.
 
 The general syntax of a subject is the following:
 
-`[<pkg-subject>.][<pkg-param>.[<pkg-param>.][...]]<svc-subject>.[<svc-param>.[<svc-param>.[...]]].<mt-subject>[.<mt-param>[.<mt-param>][...]][.<encoding>]`
+`[<pkg-subject>.][<pkg-param>.[<pkg-param>.[...]]]<svc-subject>.[<svc-param>.[<svc-param>.[...]]].<mt-subject>[.<mt-param>[.<mt-param>[...]]][.<encoding>]`
 
 where:
 
