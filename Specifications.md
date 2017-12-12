@@ -109,3 +109,24 @@ that returns `nrpc.NoReply`.
 
 The generated code should provide helpers to easily subscribe to the method
 subject.
+
+## Streamed replies
+
+A method on which the option `nrpc.streamd_reply` is set to `true` will send
+back a stream of replies instead of just one. It also sends keep-alive messages
+and expects a heart-beat from the client.
+
+The server-side behavior is the following:
+- send messages to the request inbox, until the call completions
+- at least every second, a message should be sent. If no reply can be sent,
+  a keep-alive message is sent.
+- a keep-alive message is a single '0' byte string
+- If the client receives no message for more than a few seconds, the call
+  is considered canceled.
+- the stream is close when a nrpc.Error is sent to the inbox
+- a special error type `EOS` identifies a normal end of stream
+- expects to receive a `nrpc.Heartbeat` message on the `<inbox>.heatbeat` subject,
+  where `<inbox>` is the inbox of the request
+- If a heartbeat message with `lastbeat` set to `true` is received, the method call
+  is canceled.
+- If no heartbeat is received for more than 5 seconds, the method call is canceled
