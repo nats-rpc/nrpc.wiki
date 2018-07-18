@@ -10,7 +10,7 @@ on a specific subject. See also 'Special request/replies' below.
 
 # Subjects
 
-A given method has a specific subject that may optionnally contains 'parameters', ie some
+A given method has a specific subject that may optionally contains 'parameters', ie some
 parts that can carry arbitrary strings and are not used to determinate which method is
 being called.
 
@@ -30,7 +30,7 @@ where:
 
 - `<svc-subject>` is the service-related part of the subject. The default
   is the service name. If the file option `nrpc.serviceSubjectRule` is `LOWER`,
-  the service name is lowered. In any case, it can be overriden by the
+  the service name is lowered. In any case, it can be overridden by the
   `nrpc.serviceSubject` service option, in which dots are allowed.
 
 - `<svc-param>` is a service-related parameter. The default is nothing,
@@ -40,15 +40,15 @@ where:
 - `<mt-subject>` is the method-related part of the subject. The default
   is the method name on which the file option `nrpc.methodSubjectRule` is
   applied: `COPY` keeps the name intact, and `LOWER` put all letter to
-  lowercase. In any case, it can be overriden by the `nrpc.methodSubject`
+  lowercase. In any case, it can be overridden by the `nrpc.methodSubject`
   method option, in which dots are *not* allowed.
 
-- `<mt-param>` is a method-related parameter. The default is ntohing,
-  paramters can be added with the repeatable `nrpc.methodSubjectParams`
+- `<mt-param>` is a method-related parameter. The default is nothing,
+  parameters can be added with the repeatable `nrpc.methodSubjectParams`
   method option.
 
 - `<encoding>` is an optional encoding indication. If omitted, the message
-  are encoded with protobuf. If possible, it is recommanded that implementations
+  are encoded with protobuf. If possible, it is recommended that implementations
   support the `json` encoding.
 
 # Message encoding
@@ -125,7 +125,7 @@ The server-side behavior is the following:
   is considered canceled.
 - the stream is close when a nrpc.Error is sent to the inbox
 - a special error type `EOS` identifies a normal end of stream
-- expects to receive a `nrpc.Heartbeat` message on the `<inbox>.heatbeat` subject,
+- expects to receive a `nrpc.Heartbeat` message on the `<inbox>.heartbeat` subject,
   where `<inbox>` is the inbox of the request
 - If a heartbeat message with `lastbeat` set to `true` is received, the method call
   is canceled.
